@@ -1,14 +1,89 @@
 /**
- * Main JavaScript File for Kanza Group Cinematic Hero
+ * Kanza Group | Premium Cinematic Experience
+ * Main JavaScript File
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     /* ==========================================================================
-       1. Navbar Scroll Effect
+       1. Premium Loading Screen
+       ========================================================================== */
+    const loader = document.getElementById('loader');
+    const progressBar = document.querySelector('.loading-progress');
+    
+    // Simulate loading progress
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress > 100) progress = 100;
+        progressBar.style.width = `${progress}%`;
+        
+        if (progress === 100) {
+            clearInterval(progressInterval);
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+                initRevealAnimations(); // Trigger initial reveals
+            }, 500);
+        }
+    }, 150);
+
+    // Prevent scrolling while loading
+    document.body.style.overflow = 'hidden';
+
+
+    /* ==========================================================================
+       2. Custom Cursor
+       ========================================================================== */
+    const cursor = document.getElementById('custom-cursor');
+    const follower = document.getElementById('custom-cursor-follower');
+    
+    if (window.innerWidth > 1024) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let followerX = mouseX;
+        let followerY = mouseY;
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Immediate cursor update
+            cursor.style.left = `${mouseX}px`;
+            cursor.style.top = `${mouseY}px`;
+        });
+        
+        // Smooth follower animation loop
+        const animateFollower = () => {
+            // Easing for follower
+            followerX += (mouseX - followerX) * 0.15;
+            followerY += (mouseY - followerY) * 0.15;
+            
+            follower.style.left = `${followerX}px`;
+            follower.style.top = `${followerY}px`;
+            
+            requestAnimationFrame(animateFollower);
+        };
+        animateFollower();
+        
+        // Hover Effects for Interactive Elements
+        const interactiveElements = document.querySelectorAll('a, button, .node-point, .feature-card-premium');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+    }
+
+
+    /* ==========================================================================
+       3. Navbar & Mobile Menu
        ========================================================================== */
     const navbar = document.getElementById('navbar');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
     
+    // Scroll Effect
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
@@ -17,208 +92,287 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    /* ==========================================================================
-       2. Mobile Menu Toggle
-       ========================================================================== */
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
+    // Toggle Menu
     mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuBtn.classList.toggle('active');
         mobileMenu.classList.toggle('open');
-        // Toggle icon between bars and times
-        const icon = mobileMenuBtn.querySelector('i');
-        if (mobileMenu.classList.contains('open')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        }
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : 'auto';
     });
 
-    /* ==========================================================================
-       3. Button Ripple Effect
-       ========================================================================== */
-    const rippleButtons = document.querySelectorAll('.ripple');
-    
-    rippleButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            // Prevent recreating if clicking very fast
-            const existingRipple = button.querySelector('.ripple-span');
-            if (existingRipple) {
-                existingRipple.remove();
-            }
-
-            const circle = document.createElement('span');
-            circle.classList.add('ripple-span');
-            
-            // Calculate position
-            const rect = button.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            circle.style.width = circle.style.height = `${size}px`;
-            
-            const x = e.clientX - rect.left - size / 2;
-            const y = e.clientY - rect.top - size / 2;
-            
-            circle.style.left = `${x}px`;
-            circle.style.top = `${y}px`;
-            
-            button.appendChild(circle);
-            
-            // Remove after animation completes
-            setTimeout(() => {
-                circle.remove();
-            }, 600);
+    // Close menu on link click
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = 'auto';
         });
     });
 
-    /* ==========================================================================
-       4. Floating Particles Generation
-       ========================================================================== */
-    const particlesContainer = document.getElementById('particles-container');
-    const particleCount = 20;
-
-    for (let i = 0; i < particleCount; i++) {
-        createParticle();
-    }
-
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.classList.add('particle');
-        
-        // Random size between 2px and 6px
-        const size = Math.random() * 4 + 2;
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        
-        // Random position
-        particle.style.left = `${Math.random() * 100}vw`;
-        
-        // Random animation duration and delay
-        const duration = Math.random() * 10 + 10; // 10s to 20s
-        const delay = Math.random() * 10;
-        
-        particle.style.animationDuration = `${duration}s`;
-        particle.style.animationDelay = `${delay}s`;
-        
-        particlesContainer.appendChild(particle);
-        
-        // Recreate particle when animation ends to keep it infinite but organic
-        setTimeout(() => {
-            particle.remove();
-            createParticle();
-        }, (duration + delay) * 1000);
-    }
 
     /* ==========================================================================
-       5. Interactive 3D Gear Logic
+       4. Canvas Particle System (High Performance)
        ========================================================================== */
-    // Content Data for different gear segments
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    
+    const resizeCanvas = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2.5 + 0.5;
+            this.speedX = Math.random() * 0.5 - 0.25;
+            this.speedY = Math.random() * -1 - 0.2; // Move up generally
+            this.opacity = Math.random() * 0.5 + 0.1;
+            // Golden color
+            this.color = `rgba(212, 175, 55, ${this.opacity})`;
+        }
+        
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            
+            // Reset if out of bounds
+            if (this.y < 0) {
+                this.y = canvas.height;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.x > canvas.width) this.x = 0;
+            if (this.x < 0) this.x = canvas.width;
+        }
+        
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
+            ctx.fill();
+        }
+    }
+
+    const initParticles = () => {
+        const particleCount = window.innerWidth < 768 ? 30 : 70;
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+    };
+    initParticles();
+
+    const animateParticles = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+    };
+    animateParticles();
+
+
+    /* ==========================================================================
+       5. Cinematic Parallax & Mouse Move Effects
+       ========================================================================== */
+    const bgParallax = document.getElementById('bg-parallax');
+    const heroSection = document.getElementById('home');
+    
+    if (window.innerWidth > 1024) {
+        heroSection.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20; // max 20px move
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            requestAnimationFrame(() => {
+                bgParallax.style.transform = `translate(${-x}px, ${-y}px) scale(1.1)`;
+            });
+        });
+        
+        heroSection.addEventListener('mouseleave', () => {
+            requestAnimationFrame(() => {
+                bgParallax.style.transform = `translate(0, 0) scale(1.1)`;
+            });
+        });
+    }
+
+
+    /* ==========================================================================
+       6. 3D Gear Generation, Rotation Logic & Interaction
+       ========================================================================== */
+    // A. Generate Gear Teeth Dynamically for perfection
+    const teethContainer = document.getElementById('gear-teeth');
+    const numTeeth = 24;
+    
+    for (let i = 0; i < numTeeth; i++) {
+        const tooth = document.createElement('div');
+        tooth.className = 'gear-tooth';
+        // 360 / 24 = 15 degrees per tooth
+        tooth.style.transform = `rotate(${i * 15}deg)`;
+        teethContainer.appendChild(tooth);
+    }
+
+    // B. Setup Nodes Initial Positions
+    const orbitalNodes = document.querySelectorAll('.orbital-node');
+    orbitalNodes.forEach(node => {
+        const angle = parseInt(node.getAttribute('data-angle'));
+        node.style.transform = `rotate(${angle}deg)`;
+    });
+
+    // C. JS-Driven Smooth Rotation & Counter-Rotation
+    const mainGear = document.getElementById('main-gear');
+    const orbitalNodesContainer = document.getElementById('orbital-nodes');
+    const gearCore = document.querySelector('.gear-core');
+    const showcase = document.getElementById('gear-showcase');
+    
+    let gearRotation = 0;
+    let isGearHovered = false;
+    
+    showcase.addEventListener('mouseenter', () => isGearHovered = true);
+    showcase.addEventListener('mouseleave', () => isGearHovered = false);
+
+    // Override CSS animation fallback to prevent conflict
+    mainGear.style.animation = 'none';
+    orbitalNodesContainer.style.animation = 'none';
+    gearCore.style.animation = 'none';
+
+    function rotateGearSystem() {
+        if (!isGearHovered) {
+            gearRotation += 0.12; // Slow, cinematic rotation speed
+            if (gearRotation >= 360) gearRotation -= 360;
+        }
+
+        // Apply rotation to assembly
+        mainGear.style.transform = `rotate(${gearRotation}deg)`;
+        orbitalNodesContainer.style.transform = `rotate(${gearRotation}deg)`;
+        
+        // Counter-rotate the core to keep content upright
+        gearCore.style.transform = `translate(-50%, -50%) rotate(-${gearRotation}deg)`;
+        
+        // Counter-rotate the individual nodes
+        orbitalNodes.forEach(node => {
+            const angle = parseInt(node.getAttribute('data-angle'));
+            const point = node.querySelector('.node-point');
+            // Counter current gear rotation PLUS the node's initial angle
+            point.style.transform = `rotate(${-(angle + gearRotation)}deg)`;
+        });
+
+        requestAnimationFrame(rotateGearSystem);
+    }
+    
+    // Start rotation loop
+    rotateGearSystem();
+
+    // D. Node Interaction Logic
     const gearData = {
         1: {
             title: "خدمات الصيانة",
-            desc: "صيانة دورية بأحدث التقنيات",
+            desc: "أحدث التقنيات لضمان الكفاءة القصوى",
             img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
         },
         2: {
             title: "أجهزة الرش",
-            desc: "أحدث معدات الرش العالمية",
-            img: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            desc: "تكنولوجيا الرش الذكي والمستدام",
+            img: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" // Updated image
         },
         3: {
             title: "مكافحة الآفات",
-            desc: "حلول آمنة وفعالة لحماية المحاصيل",
+            desc: "حلول بيئية آمنة لحماية محاصيلك",
             img: "https://images.unsplash.com/photo-1599839619722-39751411ea63?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
         },
         4: {
             title: "مبيدات الصحة",
-            desc: "منتجات مطابقة للمعايير البيئية",
+            desc: "أعلى معايير الجودة للصحة العامة",
             img: "https://images.unsplash.com/photo-1584483756209-41d9990e1f74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
         }
     };
 
-    const gearNodes = document.querySelectorAll('.gear-node');
-    const contentDisplay = document.getElementById('content-display');
-    const centerTitle = document.getElementById('center-title');
-    const centerDesc = document.getElementById('center-desc');
-    const centerImg = document.getElementById('center-img');
+    const coreDisplay = document.getElementById('core-display');
+    const coreTitle = document.getElementById('core-title');
+    const coreDesc = document.getElementById('core-desc');
+    const coreImg = document.getElementById('core-img');
 
-    gearNodes.forEach(node => {
-        node.addEventListener('click', function() {
+    document.querySelectorAll('.node-point').forEach(point => {
+        point.addEventListener('click', function(e) {
+            const parentNode = this.closest('.orbital-node');
+            
             // Check if already active
             if (this.classList.contains('active')) return;
 
             // Remove active from all
-            gearNodes.forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.node-point').forEach(p => p.classList.remove('active'));
             
             // Add active to clicked
             this.classList.add('active');
 
-            // Get data ID
-            const id = this.getAttribute('data-id');
+            const id = parentNode.getAttribute('data-id');
             const data = gearData[id];
 
-            // Fade out content
-            contentDisplay.classList.remove('active');
+            // Fade out
+            coreDisplay.classList.remove('active');
 
-            // Wait for fade out, then update and fade in
+            // Update content and fade in after delay
             setTimeout(() => {
-                centerTitle.textContent = data.title;
-                centerDesc.textContent = data.desc;
-                centerImg.src = data.img;
+                coreTitle.textContent = data.title;
+                coreDesc.textContent = data.desc;
+                coreImg.src = data.img;
                 
-                contentDisplay.classList.add('active');
-            }, 300); // 300ms matches the half of CSS transition roughly
+                coreDisplay.classList.add('active');
+            }, 400); // 400ms matches the CSS transition time
+            
+            // Small interaction scale effect on the showcase
+            showcase.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                showcase.style.transform = 'scale(1)';
+            }, 200);
         });
     });
 
-    /* ==========================================================================
-       6. Scroll Fade Up Animations (Intersection Observer)
-       ========================================================================== */
-    const fadeElements = document.querySelectorAll('.fade-up');
-    
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.15 // trigger when 15% of element is visible
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Optional: stop observing once faded in
-                // observer.unobserve(entry.target); 
-            }
-        });
-    }, observerOptions);
-
-    fadeElements.forEach(el => {
-        observer.observe(el);
-    });
 
     /* ==========================================================================
-       7. Mouse Move Parallax Background Effect
+       7. Intersection Observer for Scroll Reveals
        ========================================================================== */
-    const heroBg = document.getElementById('hero-bg');
-    const heroSection = document.getElementById('home');
+    function initRevealAnimations() {
+        const revealElements = document.querySelectorAll('.animate-fade-up, .animate-scale-in');
+        
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -100px 0px', // Trigger slightly before it comes into view
+            threshold: 0.1
+        };
 
-    if (window.innerWidth > 768) { // Only on desktop to save performance on mobile
-        heroSection.addEventListener('mousemove', (e) => {
-            requestAnimationFrame(() => {
-                const x = (window.innerWidth - e.pageX * 2) / 90;
-                const y = (window.innerHeight - e.pageY * 2) / 90;
-                
-                heroBg.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1.1)`;
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    // Stop observing once revealed
+                    observer.unobserve(entry.target);
+                }
             });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
         });
         
-        // Reset on mouse leave
-        heroSection.addEventListener('mouseleave', () => {
-            requestAnimationFrame(() => {
-                heroBg.style.transform = `translate3d(0, 0, 0) scale(1.1)`;
+        // Immediately reveal hero elements if they are in viewport
+        setTimeout(() => {
+            document.querySelectorAll('.hero .animate-fade-up, .hero .animate-scale-in').forEach(el => {
+                el.classList.add('revealed');
             });
-        });
+        }, 100);
     }
+    
+    // Fallback: If loader is bypassed somehow, initialize reveals anyway
+    setTimeout(() => {
+        if(document.querySelectorAll('.revealed').length === 0) {
+            initRevealAnimations();
+        }
+    }, 3000);
 
 });
