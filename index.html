@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كانزا جروب - Kanza Group | Cinematic Hero</title>
+    <!-- Google Fonts: Tajawal for elegant Arabic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Particles Container for cinematic effect -->
+    <div id="particles-container"></div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <h2>كانزا <span>جروب</span></h2>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home" class="active">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#products">منتجاتنا</a>
+            </nav>
+            
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary ripple"><i class="fas fa-phone"></i> اتصل بنا</a>
+                <!-- Mobile Menu Button -->
+                <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#home" class="active">الرئيسية</a>
+            <a href="#about">من نحن</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#contact"><i class="fas fa-phone"></i> اتصل بنا</a>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="hero" id="home">
+        <!-- Parallax Background Image -->
+        <div class="hero-bg parallax-bg" id="hero-bg"></div>
+        <!-- Dark Green Gradient Overlay -->
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-container">
+            
+            <!-- Left Column: Typography & CTAs -->
+            <div class="hero-text fade-up">
+                <h3 class="subtitle">رواد الزراعة الحديثة و<span class="gold-text">الرعاية المتكاملة</span></h3>
+                <h1 class="title">كانزا جروب</h1>
+                <p class="description">
+                    نقدم حلولاً زراعية مبتكرة ومتكاملة تجمع بين التكنولوجيا الحديثة والخبرة العريقة لضمان أعلى معايير الجودة والاستدامة في القطاع الزراعي والصحة العامة.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary btn-lg ripple">
+                        اكتشف خدماتنا <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <a href="#about" class="btn btn-outline-gold btn-lg ripple">
+                        تعرف علينا
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: 3D Interactive Gear Visual -->
+            <div class="hero-visual fade-up delay-1">
+                <div class="gear-wrapper">
+                    <!-- Animated dashed arrows rotating in background -->
+                    <div class="animated-arrows"></div>
+                    
+                    <!-- The 3D CSS Gear Container -->
+                    <div class="gear-3d" id="main-gear">
+                        
+                        <!-- Center Display Inner Circle -->
+                        <div class="gear-center">
+                            <div class="center-content active" id="content-display">
+                                <!-- Default Image -->
+                                <img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0c5980?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Agriculture" id="center-img">
+                                <div class="center-overlay"></div>
+                                <h4 id="center-title">الزراعة المستدامة</h4>
+                                <p id="center-desc">نحو مستقبل أخضر</p>
+                                <a href="#" class="btn btn-explore ripple">استكشف الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- Gear Segments / Nodes -->
+                        <div class="gear-node node-1 active" data-id="1">
+                            <div class="node-content">
+                                <i class="fas fa-tools"></i>
+                                <span class="node-num">01</span>
+                                <span class="node-title">خدمات الصيانة</span>
+                            </div>
+                        </div>
+                        
+                        <div class="gear-node node-2" data-id="2">
+                            <div class="node-content">
+                                <i class="fas fa-spray-can"></i>
+                                <span class="node-num">02</span>
+                                <span class="node-title">أجهزة الرش</span>
+                            </div>
+                        </div>
+                        
+                        <div class="gear-node node-3" data-id="3">
+                            <div class="node-content">
+                                <i class="fas fa-bug"></i>
+                                <span class="node-num">03</span>
+                                <span class="node-title">مكافحة الآفات</span>
+                            </div>
+                        </div>
+                        
+                        <div class="gear-node node-4" data-id="4">
+                            <div class="node-content">
+                                <i class="fas fa-shield-virus"></i>
+                                <span class="node-num">04</span>
+                                <span class="node-title">مبيدات الصحة</span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Bottom Features Bar Section -->
+    <section class="features-bottom">
+        <div class="container features-grid">
+            
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <div class="feature-text">
+                    <h4>جودة عالية</h4>
+                    <p>منتجات مطابقة للمعايير العالمية لحماية المحاصيل</p>
+                </div>
+            </div>
+            
+            <div class="feature-card fade-up delay-1">
+                <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                <div class="feature-text">
+                    <h4>تكنولوجيا حديثة</h4>
+                    <p>أحدث المعدات والتقنيات الزراعية المبتكرة</p>
+                </div>
+            </div>
+            
+            <div class="feature-card fade-up delay-2">
+                <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="feature-text">
+                    <h4>خبراء متخصصون</h4>
+                    <p>فريق عمل هندسي ذو خبرة وكفاءة عالية</p>
+                </div>
+            </div>
+            
+            <div class="feature-card fade-up delay-3">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <div class="feature-text">
+                    <h4>دعم مستمر</h4>
+                    <p>خدمة عملاء ومتابعة ميدانية على مدار الساعة</p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
